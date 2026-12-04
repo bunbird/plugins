@@ -9,6 +9,7 @@
   "homepage": "https://bunbird.com",
   "repository": "https://github.com/bunbird/plugins",
   "license": "MIT",
+  "documentationUrl": "https://bunbird.com/guides/build-an-app-with-chatgpt-or-claude/",
   "supportUrl": "https://bunbird.com/support/",
   "privacyPolicyUrl": "https://bunbird.com/privacy/",
   "termsOfServiceUrl": "https://bunbird.com/terms/",

@@ -145,6 +145,7 @@ const put = (p, c) => files.set(p, c);
     homepage: urls.website,
     repository: urls.repository,
     license: product.license,
+    documentationUrl: urls.docs,
     supportUrl: urls.support,
     privacyPolicyUrl: urls.privacy,
     termsOfServiceUrl: urls.terms,

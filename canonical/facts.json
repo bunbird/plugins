@@ -48,6 +48,7 @@
     "llmsFull": "https://app.bunbird.com/llms-full.txt",
     "agentSkills": "https://app.bunbird.com/.well-known/agent-skills/index.json",
     "repository": "https://github.com/bunbird/plugins",
+    "docs": "https://bunbird.com/guides/build-an-app-with-chatgpt-or-claude/",
     "support": "https://bunbird.com/support/",
     "privacy": "https://bunbird.com/privacy/",
     "terms": "https://bunbird.com/terms/"
