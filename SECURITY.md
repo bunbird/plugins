@@ -4,7 +4,7 @@
 
 Do not report a suspected vulnerability in a public issue, pull request or chat channel.
 
-Use this repository's **Security** tab to open a private security advisory, or write to support@bunbird.com. Include what you found, the affected file or commit, steps to reproduce and the impact you believe it has.
+Use this repository's **Security** tab to open a private security advisory, or write to security@bunbird.com. The scope, the rules for testing and what to expect are at https://bunbird.com/security/. Include what you found, the affected file or commit, steps to reproduce and the impact you believe it has.
 
 We acknowledge the report, assess it and agree a disclosure date with you. Do not publish details until a fix is out or that date has passed.
 

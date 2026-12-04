@@ -78,7 +78,7 @@ ${fill(skillBody)}
 ${extra ? `\n## Connecting\n\n${fill(extra)}\n` : ""}`;
 
 const clients = {
-  "claude-code": { label: "Claude Code and GitHub Copilot", install: ["/plugin marketplace add bunbird/plugins", "/plugin install bunbird@bunbird"] },
+  "claude-code": { label: "Claude Code", install: ["/plugin marketplace add bunbird/plugins", "/plugin install bunbird@bunbird"] },
   codex: { label: "Codex", install: ["codex plugin marketplace add bunbird/plugins", "codex plugin add bunbird@bunbird"] },
   antigravity: { label: "Antigravity", install: ["git clone https://github.com/bunbird/plugins.git", "agy plugin install plugins/plugins/antigravity/bunbird"] },
   cursor: { label: "Cursor", install: ["git clone https://github.com/bunbird/plugins.git", "mkdir -p ~/.cursor/plugins/local", "cp -R plugins/plugins/cursor/bunbird ~/.cursor/plugins/local/bunbird"] },
@@ -107,6 +107,27 @@ ${n ? "\n" + fill(n) + "\n" : ""}
 | \`${server.name}\` | ${server.url} | OAuth |
 
 ${server.summary}
+
+## What it sends
+
+The plugin runs nothing on your machine: it adds the connector above and one skill. When your assistant uses a Bunbird tool, it sends what that tool needs to ${new URL(server.url).host}, under the account you signed in with: the app's files, its name and description, and the address of anyone you ask it to invite. Bunbird does not receive your conversation.
+
+## Try it
+
+${facts.defaultPrompts.map((p) => `- "${p}"`).join("\n")}
+
+## Troubleshooting
+
+- The skill loads but there are no Bunbird tools: the connector is not signed in yet. Follow the sign-in step under Install.
+- A tool refuses: its answer says why, the platform's status first and one objection per line.
+- A build fails: the answer lists every problem at once. Ask your assistant to fix them and build again.
+
+## Privacy and support
+
+- Privacy policy: ${urls.privacy}
+- Terms of service: ${urls.terms}
+- Support: ${urls.support}
+- Security reports: see [SECURITY.md](${urls.repository}/blob/main/SECURITY.md)
 `;
 };
 
@@ -118,11 +139,15 @@ const put = (p, c) => files.set(p, c);
   const base = "plugins/claude-code/bunbird";
   put(`${base}/.claude-plugin/plugin.json`, json({
     name: product.slug,
+    displayName: product.name,
     description: product.packageDescription,
     author,
     homepage: urls.website,
     repository: urls.repository,
+    license: product.license,
+    supportUrl: urls.support,
     privacyPolicyUrl: urls.privacy,
+    termsOfServiceUrl: urls.terms,
     keywords: product.keywords,
     icon: "./assets/icon.png",
   }));

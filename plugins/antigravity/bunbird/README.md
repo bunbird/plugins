@@ -2,7 +2,7 @@
 
 # Bunbird for Antigravity
 
-Build small web apps with an AI agent, preview them live and publish them to your Bunbird organisation, through one hosted MCP connector. You sign in when you connect.
+Build small web apps with an AI agent, preview them live and publish them to your Bunbird organization, through one hosted MCP connector. You sign in when you connect.
 
 ## Install
 
@@ -28,3 +28,26 @@ To connect by hand instead, add the connector to `~/.gemini/config/mcp_config.js
 | `bunbird` | https://mcp.bunbird.com/mcp | OAuth |
 
 Everything runs through this one connector: read the guide, create and build drafts, preview, publish, change published apps and manage who opens them. Sign-in happens when you connect.
+
+## What it sends
+
+The plugin runs nothing on your machine: it adds the connector above and one skill. When your assistant uses a Bunbird tool, it sends what that tool needs to mcp.bunbird.com, under the account you signed in with: the app's files, its name and description, and the address of anyone you ask it to invite. Bunbird does not receive your conversation.
+
+## Try it
+
+- "Build me a small web app with Bunbird."
+- "Show me a live preview of this app."
+- "Publish my Bunbird draft."
+
+## Troubleshooting
+
+- The skill loads but there are no Bunbird tools: the connector is not signed in yet. Follow the sign-in step under Install.
+- A tool refuses: its answer says why, the platform's status first and one objection per line.
+- A build fails: the answer lists every problem at once. Ask your assistant to fix them and build again.
+
+## Privacy and support
+
+- Privacy policy: https://bunbird.com/privacy/
+- Terms of service: https://bunbird.com/terms/
+- Support: https://bunbird.com/support/
+- Security reports: see [SECURITY.md](https://github.com/bunbird/plugins/blob/main/SECURITY.md)
