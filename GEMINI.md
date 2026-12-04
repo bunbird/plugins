@@ -2,7 +2,7 @@
 
 # Bunbird (Gemini CLI)
 
-Bunbird is an agent-first platform for small web apps made for a group of people, with sign-in, data, files, live updates and background work provided by the platform. An agent reads the author's guide, builds a draft in one of your organisations, shows a live preview, and publishes it when you say so. Access is by invitation. Apps belong to an organisation, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.
+Bunbird is an agent-first platform for small web apps made for a group of people, with sign-in, data, files, live updates and background work provided by the platform. An agent reads the author's guide, builds a draft in one of your organisations, shows a live preview, and publishes it when you say so. Apps belong to an organisation, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.
 
 ## When to use
 
@@ -10,7 +10,7 @@ Use this when the person wants a small web app, tool, tracker or form built and 
 
 ## One connector
 
-There is one MCP connector, **bunbird** (https://mcp.bunbird.com/mcp). Access is by invitation. Connecting signs the person in, and every tool then works for them. Apps belong to an organisation, and each draft is made in one of the person's organisations and published there. Tool names below are the current ones; if your tool list shows different names, go by each tool's description and the server's own instructions.
+There is one MCP connector, **bunbird** (https://mcp.bunbird.com/mcp). Connecting signs the person in, and every tool then works for them. Apps belong to an organisation, and each draft is made in one of the person's organisations and published there. Tool names below are the current ones; if your tool list shows different names, go by each tool's description and the server's own instructions.
 
 If the connector is not connected, tell the person to connect it and approve the sign-in. Do not try to work around it.
 

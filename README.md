@@ -10,7 +10,7 @@ There is one connector. The client starts the sign-in when it connects, and ever
 
 ## Status
 
-The MCP is live at `mcp.bunbird.com`. Access is by invitation: anyone can install the plugin, but signing in needs an invited Bunbird account.
+The MCP is live at `mcp.bunbird.com`. Install the plugin, then sign in with your Bunbird account when the client connects.
 
 ## Install
 

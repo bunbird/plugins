@@ -13,7 +13,7 @@ Use this when the person wants a small web app, tool, tracker or form built and 
 
 ## One connector
 
-There is one MCP connector, **bunbird** (https://mcp.bunbird.com/mcp). Access is by invitation. Connecting signs the person in, and every tool then works for them. Apps belong to an organisation, and each draft is made in one of the person's organisations and published there. Tool names below are the current ones; if your tool list shows different names, go by each tool's description and the server's own instructions.
+There is one MCP connector, **bunbird** (https://mcp.bunbird.com/mcp). Connecting signs the person in, and every tool then works for them. Apps belong to an organisation, and each draft is made in one of the person's organisations and published there. Tool names below are the current ones; if your tool list shows different names, go by each tool's description and the server's own instructions.
 
 If the connector is not connected, tell the person to connect it and approve the sign-in. Do not try to work around it.
 
