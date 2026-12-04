@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.bunbird/bunbird",
   "title": "Bunbird",
-  "description": "Build, preview and publish small web apps for a group of people from your AI assistant.",
-  "version": "0.2.2",
+  "description": "The cloud for apps and websites built with your AI assistant.",
+  "version": "0.2.3",
   "websiteUrl": "https://bunbird.com",
   "repository": {
     "url": "https://github.com/bunbird/plugins",

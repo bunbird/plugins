@@ -2,7 +2,7 @@
 
 # Bunbird for Claude Code and GitHub Copilot
 
-Build small web apps with an AI agent, preview them live and publish them to your Bunbird organisation, through one hosted MCP connector. You sign in when you connect.
+The cloud for apps and websites built with your AI assistant. Ask for an app or a website, preview it live, publish it and share it like a Google Doc, through one hosted MCP connector. You sign in when you connect.
 
 ## Install
 

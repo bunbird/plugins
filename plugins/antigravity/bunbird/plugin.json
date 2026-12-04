@@ -2,11 +2,11 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "bunbird",
   "displayName": "Bunbird",
-  "description": "Build small web apps with an AI agent, preview them live and publish them to your Bunbird organisation through one hosted MCP connector.",
-  "version": "0.2.2",
+  "description": "The cloud for apps and websites built with your AI assistant. Preview, publish and share them like a Google Doc, through one hosted MCP connector.",
+  "version": "0.2.3",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
-    "Build me a small web app with Bunbird.",
+    "Build me an app with Bunbird.",
     "Show me a live preview of this app.",
     "Publish my Bunbird draft."
   ],
