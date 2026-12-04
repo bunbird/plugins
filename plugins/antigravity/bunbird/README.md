@@ -2,7 +2,7 @@
 
 # Bunbird for Antigravity
 
-Build small web apps with an AI agent, preview them live and publish them to your Bunbird organisation, through one hosted MCP connector. You sign in when you connect.
+Build small web apps with an AI agent, preview them live and publish them to your Bunbird organization, through one hosted MCP connector. You sign in when you connect.
 
 ## Install
 
