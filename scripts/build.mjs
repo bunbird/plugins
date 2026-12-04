@@ -152,9 +152,8 @@ const put = (p, c) => files.set(p, c);
     keywords: product.keywords,
     icon: "./.claude-plugin/icon.png",
   }));
-  // Anthropic's directory reads the icon beside the manifest; the copy under assets/ stays for older links.
+  // The only image in this package: Anthropic's directory refuses a version carrying an image it has no use for.
   put(`${base}/.claude-plugin/icon.png`, iconPng);
-  put(`${base}/assets/icon.png`, iconPng);
   put(`${base}/.mcp.json`, json({
     mcpServers: {
       [server.name]: { type: "http", url: server.url },
