@@ -90,7 +90,7 @@ const pluginReadme = (id) => {
 
 # ${product.name} for ${c.label}
 
-${product.packageDescription}
+${id === "claude-code" ? product.claudeDescription : product.packageDescription}
 
 ## Install
 
@@ -140,17 +140,20 @@ const put = (p, c) => files.set(p, c);
   put(`${base}/.claude-plugin/plugin.json`, json({
     name: product.slug,
     displayName: product.name,
-    description: product.packageDescription,
+    description: product.claudeDescription,
     author,
     homepage: urls.website,
     repository: urls.repository,
     license: product.license,
+    documentationUrl: urls.docs,
     supportUrl: urls.support,
     privacyPolicyUrl: urls.privacy,
     termsOfServiceUrl: urls.terms,
     keywords: product.keywords,
-    icon: "./assets/icon.png",
+    icon: "./.claude-plugin/icon.png",
   }));
+  // Anthropic's directory reads the icon beside the manifest; the copy under assets/ stays for older links.
+  put(`${base}/.claude-plugin/icon.png`, iconPng);
   put(`${base}/assets/icon.png`, iconPng);
   put(`${base}/.mcp.json`, json({
     mcpServers: {

@@ -2,7 +2,7 @@
 
 # Bunbird for Claude Code
 
-Build small web apps with an AI agent, preview them live and publish them to your Bunbird organization, through one hosted MCP connector. You sign in when you connect.
+Bunbird is a platform that publishes the apps and websites you ask for in Claude, with sign-in, a database and sharing built in.
 
 ## Install
 

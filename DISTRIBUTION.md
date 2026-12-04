@@ -64,7 +64,7 @@ Source art is `canonical/assets/` (`icon-512.png` and `icon.svg`, copied unalter
 
 | Client | Field | File |
 |---|---|---|
-| Claude Code | `icon` in `.claude-plugin/plugin.json` (read by Anthropic's directory only) | `assets/icon.png` |
+| Claude Code | `icon` in `.claude-plugin/plugin.json` (read by Anthropic's directory only) | `.claude-plugin/icon.png`, with a copy at `assets/icon.png` |
 | Codex | `interface.logo`, `interface.composerIcon` | `assets/icon.png` |
 | Cursor | `logo` in `.cursor-plugin/plugin.json`, path relative to the plugin | `assets/icon.svg` |
 | OpenAI package | `interface.logo`, `interface.composerIcon` (square, 48px minimum, PNG/JPEG/WebP/SVG, 5 MiB) | `assets/icon.png` |
