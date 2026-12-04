@@ -2,7 +2,7 @@
 
 # AGENTS.md
 
-Bunbird is an agent-first platform for small web apps made for a group of people, with sign-in, data, files, live updates and background work provided by the platform. An agent reads the author's guide, builds a draft in one of your organisations, shows a live preview, and publishes it when you say so. Access is by invitation. Apps belong to an organisation, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.
+Bunbird is the cloud for apps and websites built with your AI assistant. Ask your AI for an app or a website: it reads Bunbird's author guide, builds a draft in one of your organizations, shows you a live preview and publishes it when you say so. You share it like a Google Doc, and the platform, not the code the AI wrote, decides who gets in and what each person can do. Sign-in, data, files, live updates and background work come from the platform. Access is by invitation. Apps belong to an organization, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.
 
 ## When to use
 

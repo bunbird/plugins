@@ -2,10 +2,10 @@
   "product": {
     "name": "Bunbird",
     "slug": "bunbird",
-    "shortDescription": "Build and publish web apps",
-    "packageDescription": "Build small web apps with an AI agent, preview them live and publish them to your Bunbird organisation, through one hosted MCP connector. You sign in when you connect.",
-    "marketplaceDescription": "Build small web apps with an AI agent, preview them live and publish them to your Bunbird organisation through one hosted MCP connector.",
-    "longDescription": "Bunbird is an agent-first platform for small web apps made for a group of people, with sign-in, data, files, live updates and background work provided by the platform. An agent reads the author's guide, builds a draft in one of your organisations, shows a live preview, and publishes it when you say so. Access is by invitation. Apps belong to an organisation, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.",
+    "shortDescription": "Apps and websites from your AI",
+    "packageDescription": "The cloud for apps and websites built with your AI assistant. Ask for an app or a website, preview it live, publish it and share it like a Google Doc, through one hosted MCP connector. You sign in when you connect.",
+    "marketplaceDescription": "The cloud for apps and websites built with your AI assistant. Preview, publish and share them like a Google Doc, through one hosted MCP connector.",
+    "longDescription": "Bunbird is the cloud for apps and websites built with your AI assistant. Ask your AI for an app or a website: it reads Bunbird's author guide, builds a draft in one of your organizations, shows you a live preview and publishes it when you say so. You share it like a Google Doc, and the platform, not the code the AI wrote, decides who gets in and what each person can do. Sign-in, data, files, live updates and background work come from the platform. Access is by invitation. Apps belong to an organization, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.",
     "category": "Developer Tools",
     "keywords": [
       "bunbird",
@@ -22,11 +22,11 @@
       "org": "https://github.com/bunbird"
     }
   },
-  "version": "0.2.2",
+  "version": "0.2.3",
   "domain": "bunbird.com",
   "registry": {
     "name": "com.bunbird/bunbird",
-    "description": "Build, preview and publish small web apps for a group of people from your AI assistant.",
+    "description": "The cloud for apps and websites built with your AI assistant.",
     "icons": [
       { "src": "https://bunbird.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
       { "src": "https://bunbird.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
@@ -59,7 +59,7 @@
     }
   },
   "defaultPrompts": [
-    "Build me a small web app with Bunbird.",
+    "Build me an app with Bunbird.",
     "Show me a live preview of this app.",
     "Publish my Bunbird draft."
   ],
