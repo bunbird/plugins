@@ -1,7 +1,7 @@
 {
   "name": "bunbird",
   "displayName": "Bunbird",
-  "description": "Build small web apps with an AI agent, preview them live and publish them to your Bunbird organization, through one hosted MCP connector. You sign in when you connect.",
+  "description": "Bunbird is a platform that publishes the apps and websites you ask for in Claude, with sign-in, a database and sharing built in.",
   "author": {
     "name": "Bunbird",
     "url": "https://bunbird.com"
@@ -21,5 +21,5 @@
     "agent-skill",
     "ai-agent"
   ],
-  "icon": "./assets/icon.png"
+  "icon": "./.claude-plugin/icon.png"
 }
