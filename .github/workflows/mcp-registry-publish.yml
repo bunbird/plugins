@@ -1,0 +1,94 @@
+name: "MCP Registry: Publish"
+
+# Publishes server.json to the official MCP Registry when its version changes on main. A version already
+# listed is skipped, because registry versions are immutable. The key lives in the `mcp-registry` environment,
+# which only main may deploy to.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - server.json
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  REGISTRY_URL: https://registry.modelcontextprotocol.io
+  # Release assets and checksums: https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.23
+  MCP_PUBLISHER_VERSION: 1.8.23
+  MCP_PUBLISHER_SHA256: d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c
+
+jobs:
+  publish:
+    name: Publish server.json
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: mcp-registry
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check whether this version is already published
+        id: check
+        run: |
+          set -euo pipefail
+          name=$(jq -er '.name' server.json)
+          version=$(jq -er '.version' server.json)
+          # A failed lookup fails the job: curl -f and set -e, never read as "not published".
+          curl -fsS --retry 3 --retry-all-errors -G "$REGISTRY_URL/v0/servers" \
+            --data-urlencode "search=$name" --data-urlencode "version=$version" \
+            -o response.json
+          listed=$(jq -er --arg n "$name" --arg v "$version" \
+            '[.servers[] | (.server // .) | select(.name == $n and .version == $v)] | length' response.json)
+          if [ "$listed" -gt 0 ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=MCP Registry::$name $version is already published, nothing to do."
+            echo "Skipped: $name $version is already in the registry." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "Publishing $name $version." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Install mcp-publisher
+        if: steps.check.outputs.published == 'false'
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v${MCP_PUBLISHER_VERSION}/${archive}"
+          echo "${MCP_PUBLISHER_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/bin" mcp-publisher
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Validate server.json
+        if: steps.check.outputs.published == 'false'
+        run: mcp-publisher validate
+
+      - name: Log in and publish
+        if: steps.check.outputs.published == 'false'
+        env:
+          MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          # The key goes through a private file, not argv, so ps never shows it.
+          umask 077
+          keyfile="$RUNNER_TEMP/mcp-registry-key.hex"
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$MCP_REGISTRY_PRIVATE_KEY" > "$keyfile"
+          mcp-publisher login http --domain bunbird.com --private-key-file "$keyfile"
+          mcp-publisher publish
