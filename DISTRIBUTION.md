@@ -47,14 +47,16 @@ Validate before submitting to the Marketplace: `agy plugin validate --strict plu
 
 `server.json` at the root is the entry for the official MCP Registry (https://registry.modelcontextprotocol.io), which other registries and clients copy from. It is generated from `canonical/facts.json` (`registry.name`, `registry.description`, at most 100 characters, `registry.icons`, https URLs served by the landing, and `version`). VS Code's server gallery reads GitHub's MCP Registry, which is curated: inclusion is requested at partnerships@github.com. The name `com.bunbird/bunbird` is proved by the public key served at https://bunbird.com/.well-known/mcp-registry-auth (landing repository); the private key is not in any repository.
 
-A published version cannot change: bump `version` in `canonical/facts.json`, rebuild, then from this directory:
+A published version cannot change: bump `version` in `canonical/facts.json` and rebuild. Publishing is automatic: when a change to `server.json` lands on `main`, the "MCP Registry: Publish" workflow checks the registry, skips a version that is already listed, and otherwise validates the file and publishes it. The private key is the `MCP_REGISTRY_PRIVATE_KEY` secret of the `mcp-registry` environment, which only `main` can deploy to. The workflow installs `mcp-publisher` at a pinned release and checks its sha256; to move to a newer release, change the version and checksum together in the workflow. It can also be run by hand from the Actions tab.
+
+The manual route stays as the fallback, for when the workflow is unavailable. From this directory:
 
 ```
-mcp-publisher login http --domain bunbird.com --private-key "$(cat <path to private-key.hex>)"
+mcp-publisher login http --domain bunbird.com --private-key-file <path to private-key.hex>
 mcp-publisher publish
 ```
 
-`--private-key` puts the key in the process arguments, visible to `ps` while the command runs. mcp-publisher 1.8.9 has no other way; once a release ships `--private-key-file` (or the `MCP_PRIVATE_KEY` variable), use that instead.
+`--private-key` also works but puts the key in the process arguments, visible to `ps` while the command runs, so prefer the file.
 
 OAuth needs no field: clients find the sign-in from the server itself.
 
