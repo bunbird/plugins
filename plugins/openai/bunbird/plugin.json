@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bunbird",
-  "version": "0.2.5",
+  "version": "1.0.0",
   "description": "Bunbird is a platform that publishes the apps and websites you ask your AI assistant for, with sign-in, a database and sharing built in.",
   "author": {
     "name": "Bunbird",
