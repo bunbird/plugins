@@ -24,7 +24,7 @@
       "org": "https://github.com/bunbird"
     }
   },
-  "version": "0.2.4",
+  "version": "0.2.5",
   "domain": "bunbird.com",
   "registry": {
     "name": "com.bunbird/bunbird",
