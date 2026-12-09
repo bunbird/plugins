@@ -3,7 +3,7 @@
   "name": "com.bunbird/bunbird",
   "title": "Bunbird",
   "description": "Build, preview and publish small web apps for a group of people from your AI assistant.",
-  "version": "0.2.4",
+  "version": "1.0.0",
   "websiteUrl": "https://bunbird.com",
   "repository": {
     "url": "https://github.com/bunbird/plugins",
