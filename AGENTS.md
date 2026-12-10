@@ -2,7 +2,7 @@
 
 # AGENTS.md
 
-Bunbird is an agent-first platform for small web apps made for a group of people, with sign-in, data, files, live updates and background work provided by the platform. An agent reads the author's guide, builds a draft in one of your organizations, shows a live preview, and publishes it when you say so. Apps belong to an organization, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.
+Bunbird is a platform that publishes the apps and websites you ask your AI assistant for, with sign-in, a database and sharing built in. You describe the app in plain language to the AI assistant you already use; Bunbird deploys it, runs it for you and keeps it up to date. You never touch code or servers. Every app includes logins for everyone you invite, what people save is kept, every change is tried in a preview before it goes live, and you choose what each person can see and do. The people you share an app with use it from a link, like any website, and sign in with their own account. They never need AI access themselves. By default only the people you invite get in. You can also open an app to anyone with a Bunbird account, or make part of it public, such as a sign-up form. To change an app later, ask again in the same chat.
 
 ## When to use
 

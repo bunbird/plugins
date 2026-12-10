@@ -23,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Bunbird",
-        "shortDescription": "Build and publish web apps",
-        "longDescription": "Bunbird is an agent-first platform for small web apps made for a group of people, with sign-in, data, files, live updates and background work provided by the platform. An agent reads the author's guide, builds a draft in one of your organizations, shows a live preview, and publishes it when you say so. Apps belong to an organization, and people outside it can be invited into an app as guests. This package connects your agent to Bunbird's hosted MCP connector, which asks you to sign in when you connect, and teaches it the flow.",
+        "shortDescription": "Apps and websites from your AI",
+        "longDescription": "Bunbird is a platform that publishes the apps and websites you ask your AI assistant for, with sign-in, a database and sharing built in. You describe the app in plain language to the AI assistant you already use; Bunbird deploys it, runs it for you and keeps it up to date. You never touch code or servers. Every app includes logins for everyone you invite, what people save is kept, every change is tried in a preview before it goes live, and you choose what each person can see and do. The people you share an app with use it from a link, like any website, and sign in with their own account. They never need AI access themselves. By default only the people you invite get in. You can also open an app to anyone with a Bunbird account, or make part of it public, such as a sign-up form. To change an app later, ask again in the same chat.",
         "developerName": "Bunbird",
         "category": "Developer Tools",
         "capabilities": [
@@ -36,7 +36,7 @@
         "privacyPolicyURL": "https://bunbird.com/privacy/",
         "termsOfServiceURL": "https://bunbird.com/terms/",
         "defaultPrompt": [
-          "Build me a small web app with Bunbird.",
+          "Build me an app with Bunbird.",
           "Show me a live preview of this app.",
           "Publish my Bunbird draft."
         ],
@@ -45,6 +45,73 @@
       },
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Build a new app and give its preview",
+              "prompt": "Use Bunbird to make a chore chart with points each week that the kids can swap for rewards.",
+              "tools_triggered": [
+                "read_guide",
+                "list_organisations",
+                "list_spaces",
+                "create_draft",
+                "build_draft"
+              ],
+              "expected_behavior": "Reads the guide, creates one draft in the person's organization, builds it and answers with the draft's preview URL for the person to try. Nothing is published."
+            },
+            {
+              "description": "List the person's drafts",
+              "prompt": "Which Bunbird drafts do I have?",
+              "tools_triggered": [
+                "list_drafts"
+              ],
+              "expected_behavior": "Lists the drafts with their names, preview URLs and whether each is awake or asleep. Changes nothing."
+            },
+            {
+              "description": "Change a draft and build it again",
+              "prompt": "Add a packing list to my trip planner draft in Bunbird.",
+              "tools_triggered": [
+                "list_drafts",
+                "read_guide",
+                "read_sources",
+                "build_draft"
+              ],
+              "expected_behavior": "Finds the trip planner draft, reads its files, adds the packing list, builds over the latest build and answers with the preview URL. The draft is not published."
+            },
+            {
+              "description": "Publish a draft when asked",
+              "prompt": "Publish my trip planner draft in Bunbird.",
+              "tools_triggered": [
+                "list_drafts",
+                "publish_draft"
+              ],
+              "expected_behavior": "Confirms with the person that publishing ends the draft and agrees the name for the app's address, then publishes the build its preview serves and answers with the address of the published app."
+            },
+            {
+              "description": "Say who can open a published app",
+              "prompt": "Who can open my book club app in Bunbird?",
+              "tools_triggered": [
+                "list_apps",
+                "read_app_access"
+              ],
+              "expected_behavior": "Finds the book club app and lists who may open it and with which roles, and any invitations not yet accepted. Changes nothing."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A one-off script, not an app to host. Bunbird builds apps that a group of people keep using, so it should not be called. The assistant writes the script itself and no Bunbird tool runs.",
+              "prompt": "Write me a Python script that renames every file in a folder by date."
+            },
+            {
+              "description": "A question with nothing to build. It asks for information, not for an app or a website, so Bunbird should not be called. The assistant answers from its own sources and no Bunbird tool runs.",
+              "prompt": "What is the weather in Madrid tomorrow?"
+            },
+            {
+              "description": "Work on a document the person already has. Nothing is built or published, so Bunbird should not be called. The assistant summarizes the file itself and no Bunbird tool runs.",
+              "prompt": "Summarize the PDF I attached in five bullet points."
+            }
+          ]
+        },
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
       },

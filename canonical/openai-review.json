@@ -1,8 +1,71 @@
 {
   "_note": "PLACEHOLDER. Keys starting with _ are dropped by scripts/build.mjs. Fill test_cases (exactly 5 positive, 3 negative; positive need description, prompt, tools_triggered, expected_behavior; negative need description, prompt) and demo_recording_url. While test_cases is empty the generated manifest omits review.test_cases (OpenAI keeps any saved cases). NEVER put reviewer credentials here: they go in the dashboard Review details form.",
   "test_cases": {
-    "positive": [],
-    "negative": []
+    "positive": [
+      {
+        "description": "Build a new app and give its preview",
+        "prompt": "Use Bunbird to make a chore chart with points each week that the kids can swap for rewards.",
+        "tools_triggered": [
+          "read_guide",
+          "list_organisations",
+          "list_spaces",
+          "create_draft",
+          "build_draft"
+        ],
+        "expected_behavior": "Reads the guide, creates one draft in the person's organization, builds it and answers with the draft's preview URL for the person to try. Nothing is published."
+      },
+      {
+        "description": "List the person's drafts",
+        "prompt": "Which Bunbird drafts do I have?",
+        "tools_triggered": [
+          "list_drafts"
+        ],
+        "expected_behavior": "Lists the drafts with their names, preview URLs and whether each is awake or asleep. Changes nothing."
+      },
+      {
+        "description": "Change a draft and build it again",
+        "prompt": "Add a packing list to my trip planner draft in Bunbird.",
+        "tools_triggered": [
+          "list_drafts",
+          "read_guide",
+          "read_sources",
+          "build_draft"
+        ],
+        "expected_behavior": "Finds the trip planner draft, reads its files, adds the packing list, builds over the latest build and answers with the preview URL. The draft is not published."
+      },
+      {
+        "description": "Publish a draft when asked",
+        "prompt": "Publish my trip planner draft in Bunbird.",
+        "tools_triggered": [
+          "list_drafts",
+          "publish_draft"
+        ],
+        "expected_behavior": "Confirms with the person that publishing ends the draft and agrees the name for the app's address, then publishes the build its preview serves and answers with the address of the published app."
+      },
+      {
+        "description": "Say who can open a published app",
+        "prompt": "Who can open my book club app in Bunbird?",
+        "tools_triggered": [
+          "list_apps",
+          "read_app_access"
+        ],
+        "expected_behavior": "Finds the book club app and lists who may open it and with which roles, and any invitations not yet accepted. Changes nothing."
+      }
+    ],
+    "negative": [
+      {
+        "description": "A one-off script, not an app to host. Bunbird builds apps that a group of people keep using, so it should not be called. The assistant writes the script itself and no Bunbird tool runs.",
+        "prompt": "Write me a Python script that renames every file in a folder by date."
+      },
+      {
+        "description": "A question with nothing to build. It asks for information, not for an app or a website, so Bunbird should not be called. The assistant answers from its own sources and no Bunbird tool runs.",
+        "prompt": "What is the weather in Madrid tomorrow?"
+      },
+      {
+        "description": "Work on a document the person already has. Nothing is built or published, so Bunbird should not be called. The assistant summarizes the file itself and no Bunbird tool runs.",
+        "prompt": "Summarize the PDF I attached in five bullet points."
+      }
+    ]
   },
   "demo_recording_url": ""
 }
