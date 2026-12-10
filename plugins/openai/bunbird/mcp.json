@@ -11,6 +11,7 @@
             "authorizationUrl": "https://app.bunbird.com/oauth/authorize",
             "tokenUrl": "https://app.bunbird.com/oauth/token",
             "registrationUrl": "https://app.bunbird.com/oauth/register",
+            "resource": "https://mcp.bunbird.com/mcp",
             "client": {
               "mode": "dcr"
             }

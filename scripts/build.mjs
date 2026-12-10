@@ -311,7 +311,8 @@ const put = (p, c) => files.set(p, c);
         type: "streamable-http",
         url: server.url,
         // The dashboard refuses OAuth without the endpoints spelled out, the registration one too for dcr.
-        extensions: { "com.openai": { auth: { type: "oauth", ...server.oauth, client: { mode: "dcr" } } } },
+        // And it only sends the resource it is told: without one, Bunbird's sign-in refuses the request.
+        extensions: { "com.openai": { auth: { type: "oauth", ...server.oauth, resource: server.url, client: { mode: "dcr" } } } },
       },
     },
   }));
