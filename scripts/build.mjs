@@ -310,7 +310,8 @@ const put = (p, c) => files.set(p, c);
       [server.name]: {
         type: "streamable-http",
         url: server.url,
-        extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "dcr" } } } },
+        // The dashboard refuses OAuth without the endpoints spelled out, the registration one too for dcr.
+        extensions: { "com.openai": { auth: { type: "oauth", ...server.oauth, client: { mode: "dcr" } } } },
       },
     },
   }));
