@@ -44,7 +44,7 @@ const author = { name: product.publisher.name, url: product.publisher.url };
 
 const skillDescription =
   "Build, preview and publish small web apps with Bunbird, a hosted platform driven through one MCP connector (bunbird). Use when the person wants an app, tool, tracker or form built and hosted, or mentions Bunbird.";
-const skillFileAs = (name) => `---
+const skillFileAs = (name, body = fill(skillBody)) => `---
 name: ${name}
 description: ${skillDescription}
 ---
@@ -53,9 +53,30 @@ ${BANNER}
 
 # ${product.name}
 
-${fill(skillBody)}
+${body}
 `;
 const skillFile = skillFileAs(product.slug);
+
+// Anthropic's plugin directory refuses a version whose skill carries a web address, a resource
+// address or a file name: they may only be in the package's README and in the link fields of its
+// manifests. So the Claude Code skill is the canonical one without them, and nothing else changes.
+const cut = (s, piece) => {
+  if (!s.includes(piece)) throw new Error(`the Claude Code skill no longer has: ${piece}`);
+  return s.replace(piece, "");
+};
+const claudeSkillBody = (() => {
+  let s = skillBody;
+  s = cut(s, " ({{url}})");
+  s = cut(s, " (or read the resource `bunbird://guide`)");
+  const more = s.indexOf("\n## More\n");
+  if (more < 0) throw new Error("the Claude Code skill no longer has: ## More");
+  s = s.slice(0, more).trimEnd();
+  s = fill(s);
+  const found = s.match(/[a-z]+:\/\/\S*|\b[\w-]+\.(?:com|md|json|txt)\b/i);
+  if (found) throw new Error(`the Claude Code skill carries an address or a file name: ${found[0]}`);
+  return s;
+})();
+const claudeSkillFile = skillFileAs(product.slug, claudeSkillBody);
 
 const ruleFile = `---
 description: Build, preview and publish a small hosted web app with Bunbird. Use when the person wants an app, tool, tracker or form that outlives the chat.
@@ -161,7 +182,7 @@ const put = (p, c) => files.set(p, c);
       [server.name]: { type: "http", url: server.url },
     },
   }));
-  put(`${base}/skills/${product.slug}/SKILL.md`, skillFile);
+  put(`${base}/skills/${product.slug}/SKILL.md`, claudeSkillFile);
   put(`${base}/README.md`, pluginReadme("claude-code"));
 }
 
