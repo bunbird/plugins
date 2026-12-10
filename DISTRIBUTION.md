@@ -62,7 +62,7 @@ OAuth needs no field: clients find the sign-in from the server itself.
 
 ## Icons
 
-Source art is `canonical/assets/` (`icon-512.png` and `icon.svg`, copied unaltered from `bunbird/media` `favicon/icon-512.png` and `favicon/favicon.svg`). Where a client documents a field, the generator copies it into the package and references it:
+Source art is `canonical/assets/` (`icon-512.png` and `icon.svg`, copied unaltered from `bunbird/media` `favicon/icon-512.png` and `favicon/favicon.svg`). `icon-512-padded.png` is derived from `icon-512.png` for Antigravity, which asks for about 10% transparent padding (the source has 5% at the wings): `magick canonical/assets/icon-512.png -trim +repage -filter Lanczos -resize 410x410 -background none -gravity center -extent 512x512 -strip -define png:color-type=6 canonical/assets/icon-512-padded.png`. Where a client documents a field, the generator copies it into the package and references it:
 
 | Client | Field | File |
 |---|---|---|
@@ -70,7 +70,7 @@ Source art is `canonical/assets/` (`icon-512.png` and `icon.svg`, copied unalter
 | Codex | `interface.logo`, `interface.composerIcon` | `assets/icon.png` |
 | Cursor | `logo` in `.cursor-plugin/plugin.json`, path relative to the plugin | `assets/icon.svg` |
 | OpenAI package | `interface.logo`, `interface.composerIcon` (square, 48px minimum, PNG/JPEG/WebP/SVG, 5 MiB) | `assets/icon.png` |
-| Antigravity | `logo` in `plugin.json` (1:1, 128px minimum, about 10% padding) | `assets/icon.png` |
+| Antigravity | `logo` in `plugin.json` (1:1, 128px minimum, about 10% padding) | `assets/icon.png`, from `icon-512-padded.png` |
 | Gemini CLI | none: `gemini-extension.json` documents no icon field | |
 
 Docs: https://code.claude.com/docs/en/plugins-reference, https://developers.openai.com/codex/plugins/build, https://cursor.com/docs/plugins/building, https://geminicli.com/docs/extensions/reference/.
