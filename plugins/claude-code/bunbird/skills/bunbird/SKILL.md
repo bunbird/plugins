@@ -13,13 +13,13 @@ Use this when the person wants a small web app, tool, tracker or form built and 
 
 ## One connector
 
-There is one MCP connector, **bunbird** (https://mcp.bunbird.com/mcp). Connecting signs the person in, and every tool then works for them. Apps belong to an organization, and each draft is made in one of the person's organizations and published there. Tool names below are the current ones; if your tool list shows different names, go by each tool's description and the server's own instructions.
+There is one MCP connector, **bunbird**. Connecting signs the person in, and every tool then works for them. Apps belong to an organization, and each draft is made in one of the person's organizations and published there. Tool names below are the current ones; if your tool list shows different names, go by each tool's description and the server's own instructions.
 
 If the connector is not connected, tell the person to connect it and approve the sign-in. Do not try to work around it.
 
 ## The flow
 
-1. **Read the SDK reference first.** `read_guide` returns Bunbird's developer documentation: what an app declares, every SDK call with its signature, and how a build fails. Call it with no topic (or read the resource `bunbird://guide`) for the overview, then once per capability the app uses (`read_guide({ topic })`). Take the topics from the overview, not from memory. It matches the SDK the code is compiled with, so go by it and not by what you remember of Bunbird.
+1. **Read the SDK reference first.** `read_guide` returns Bunbird's developer documentation: what an app declares, every SDK call with its signature, and how a build fails. Call it with no topic for the overview, then once per capability the app uses (`read_guide({ topic })`). Take the topics from the overview, not from memory. It matches the SDK the code is compiled with, so go by it and not by what you remember of Bunbird.
 2. **Pick the organization.** `list_organisations` says which ones the person is in and what they may do in each. When there are several, ask which.
 3. **Create one draft per app** (`create_draft`) in that organization, with a name and a one-line description in the person's words. Every later call names the draft by its `draftAppId`.
 4. **Build** (`build_draft`) with every file of the app the first time, then only the files that changed, over `base`. Use `stage_files` first when the files do not fit in one call. A failed build is an answer, not a refusal: `problems` lists every problem at once, so fix all of them before building again. A successful build also reports what publishing would object to, so read that too.
@@ -46,7 +46,3 @@ If the connector is not connected, tell the person to connect it and approve the
 - Do not publish, delete or invite anyone unless the person asked for it.
 - Do not choose an organization for the person when they are in several.
 - When neither the tools nor the guide do what the person asks, call `report_missing_capability` once, then tell them it cannot be done from here yet. Do not fake it.
-
-## More
-
-Agent docs: https://app.bunbird.com/llms.txt and https://app.bunbird.com/llms-full.txt. The skill index is at https://app.bunbird.com/.well-known/agent-skills/index.json. A prompt that walks a person through a first app is at https://app.bunbird.com/docs/prompts/build-your-first-app.md.
