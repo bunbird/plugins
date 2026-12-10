@@ -307,7 +307,9 @@ const put = (p, c) => files.set(p, c);
     suggestedPrompts: facts.defaultPrompts.slice(0, 3),
     author,
     homepage: urls.website,
-    license: "MIT",
+    repository: urls.repository,
+    license: product.license,
+    keywords: product.keywords,
   }));
   put(`${base}/assets/icon.png`, iconPng);
   put(`${base}/mcp_config.json`, json({

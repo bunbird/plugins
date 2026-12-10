@@ -15,5 +15,15 @@
     "url": "https://bunbird.com"
   },
   "homepage": "https://bunbird.com",
-  "license": "MIT"
+  "repository": "https://github.com/bunbird/plugins",
+  "license": "MIT",
+  "keywords": [
+    "bunbird",
+    "mcp",
+    "mcp-server",
+    "web-apps",
+    "hosting",
+    "agent-skill",
+    "ai-agent"
+  ]
 }
