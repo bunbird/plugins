@@ -33,7 +33,7 @@ The plugin runs nothing on your machine: it adds the connector above and one ski
 
 ## Try it
 
-- "Build me a small web app with Bunbird."
+- "Build me an app with Bunbird."
 - "Show me a live preview of this app."
 - "Publish my Bunbird draft."
 

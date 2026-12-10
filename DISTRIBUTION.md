@@ -27,7 +27,7 @@ node scripts/build.mjs
 cd plugins/openai/bunbird && zip -r ../bunbird-openai.zip . -x '.DS_Store'
 ```
 
-Limits are asserted by the generator: `displayName` and `shortDescription` 30 characters, `longDescription` 4000, `developerName` 80, `defaultPrompt` 3 prompts of 128. Because of the 30-character limit, `product.shortDescription` is "Build and publish web apps" for every client.
+Limits are asserted by the generator: `displayName` and `shortDescription` 30 characters, `longDescription` 4000, `developerName` 80, `defaultPrompt` 3 prompts of 128. Because of the 30-character limit, `product.shortDescription` is "Apps and websites from your AI" for every client.
 
 Review content lives in `canonical/openai-review.json`: exactly 5 positive and 3 negative `test_cases` plus `demo_recording_url`. While `test_cases` is empty the manifest omits it (OpenAI then keeps any saved cases); the generator fails if the counts are not 5 and 3. Reviewer credentials never go in the package (the ZIP rejects `test_credentials` and `reviewer_instructions`): enter them in the dashboard Review details. The reviewer account must work without MFA, email or SMS codes or magic links.
 
