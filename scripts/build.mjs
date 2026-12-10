@@ -11,6 +11,8 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const facts = JSON.parse(read("canonical/facts.json"));
 const bin = (p) => readFileSync(join(root, p));
 const iconPng = bin("canonical/assets/icon-512.png");
+// Antigravity asks for about 10% transparent padding; the source art has 5% at the wings.
+const iconPngPadded = bin("canonical/assets/icon-512-padded.png");
 const iconSvg = bin("canonical/assets/icon.svg");
 const skillBody = read("canonical/skill.md").trimEnd();
 const note = (client) =>
@@ -311,7 +313,7 @@ const put = (p, c) => files.set(p, c);
     license: product.license,
     keywords: product.keywords,
   }));
-  put(`${base}/assets/icon.png`, iconPng);
+  put(`${base}/assets/icon.png`, iconPngPadded);
   put(`${base}/mcp_config.json`, json({
     mcpServers: {
       [server.name]: { serverUrl: server.url },
