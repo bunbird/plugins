@@ -31,6 +31,13 @@ Limits are asserted by the generator: `displayName` and `shortDescription` 30 ch
 
 Review content lives in `canonical/openai-review.json`: exactly 5 positive and 3 negative `test_cases` plus `demo_recording_url`. While `test_cases` is empty the manifest omits it (OpenAI then keeps any saved cases); the generator fails if the counts are not 5 and 3. Reviewer credentials never go in the package (the ZIP rejects `test_credentials` and `reviewer_instructions`): enter them in the dashboard Review details. The reviewer account must work without MFA, email or SMS codes or magic links.
 
+What the dashboard asked for at the first upload (December 2026), and the generator now writes:
+
+- `tools_triggered` in each positive test case is one string, the tool names separated by commas. A list is refused. `canonical/openai-review.json` keeps the list and the generator joins it.
+- `mcp.json` spells out `authorizationUrl`, `tokenUrl` and, for `dcr`, `registrationUrl` (in `canonical/facts.json`, `servers.bunbird.oauth`), although the server publishes them. It also carries `resource`, the MCP's URL.
+- The dashboard's "Connect" asks Bunbird's sign-in with no `resource` all the same. The platform takes that to be the deployment's MCP (bunbird/platform#1156).
+- The note that explains a tool finding goes in "Additional Submission Context", in the "Submit for review" dialog.
+
 Before submitting: verify the domain by serving the challenge token at `https://mcp.bunbird.com/.well-known/openai-apps-challenge`, register OpenAI's OAuth callback with the platform (DCR is used), and confirm `category` against the dashboard's category list.
 
 ## Cursor Marketplace
