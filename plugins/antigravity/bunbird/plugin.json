@@ -3,7 +3,7 @@
   "name": "bunbird",
   "displayName": "Bunbird",
   "description": "Bunbird is a platform that publishes the apps and websites you ask your AI assistant for, with sign-in, a database and sharing built in.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Build me an app with Bunbird.",
