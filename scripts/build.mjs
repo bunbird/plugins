@@ -263,7 +263,11 @@ const put = (p, c) => files.set(p, c);
   if (hasCases && (tc.positive.length !== 5 || tc.negative.length !== 3))
     throw new Error("openai review needs exactly 5 positive and 3 negative test cases");
   const reviewOut = {};
-  if (hasCases) reviewOut.test_cases = { positive: tc.positive, negative: tc.negative };
+  // The dashboard takes tools_triggered as one string, not a list: it refuses the upload otherwise.
+  if (hasCases) reviewOut.test_cases = {
+    positive: tc.positive.map((c) => ({ ...c, tools_triggered: [c.tools_triggered].flat().join(", ") })),
+    negative: tc.negative,
+  };
   if (review.demo_recording_url) reviewOut.demo_recording_url = review.demo_recording_url;
   reviewOut.commerce = facts.openai.commerce;
   reviewOut.commerce_description = facts.openai.commerceDescription;
@@ -306,7 +310,9 @@ const put = (p, c) => files.set(p, c);
       [server.name]: {
         type: "streamable-http",
         url: server.url,
-        extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "dcr" } } } },
+        // The dashboard refuses OAuth without the endpoints spelled out, the registration one too for dcr.
+        // And it only sends the resource it is told: without one, Bunbird's sign-in refuses the request.
+        extensions: { "com.openai": { auth: { type: "oauth", ...server.oauth, resource: server.url, client: { mode: "dcr" } } } },
       },
     },
   }));

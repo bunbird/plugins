@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bunbird",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bunbird is a platform that publishes the apps and websites you ask your AI assistant for, with sign-in, a database and sharing built in.",
   "author": {
     "name": "Bunbird",
@@ -50,50 +50,31 @@
             {
               "description": "Build a new app and give its preview",
               "prompt": "Use Bunbird to make a chore chart with points each week that the kids can swap for rewards.",
-              "tools_triggered": [
-                "read_guide",
-                "list_organisations",
-                "list_spaces",
-                "create_draft",
-                "build_draft"
-              ],
+              "tools_triggered": "read_guide, list_organisations, list_spaces, create_draft, build_draft",
               "expected_behavior": "Reads the guide, creates one draft in the person's organization, builds it and answers with the draft's preview URL for the person to try. Nothing is published."
             },
             {
               "description": "List the person's drafts",
               "prompt": "Which Bunbird drafts do I have?",
-              "tools_triggered": [
-                "list_drafts"
-              ],
+              "tools_triggered": "list_drafts",
               "expected_behavior": "Lists the drafts with their names, preview URLs and whether each is awake or asleep. Changes nothing."
             },
             {
               "description": "Change a draft and build it again",
               "prompt": "Add a packing list to my trip planner draft in Bunbird.",
-              "tools_triggered": [
-                "list_drafts",
-                "read_guide",
-                "read_sources",
-                "build_draft"
-              ],
+              "tools_triggered": "list_drafts, read_guide, read_sources, build_draft",
               "expected_behavior": "Finds the trip planner draft, reads its files, adds the packing list, builds over the latest build and answers with the preview URL. The draft is not published."
             },
             {
               "description": "Publish a draft when asked",
               "prompt": "Publish my trip planner draft in Bunbird.",
-              "tools_triggered": [
-                "list_drafts",
-                "publish_draft"
-              ],
+              "tools_triggered": "list_drafts, publish_draft",
               "expected_behavior": "Confirms with the person that publishing ends the draft and agrees the name for the app's address, then publishes the build its preview serves and answers with the address of the published app."
             },
             {
               "description": "Say who can open a published app",
               "prompt": "Who can open my book club app in Bunbird?",
-              "tools_triggered": [
-                "list_apps",
-                "read_app_access"
-              ],
+              "tools_triggered": "list_apps, read_app_access",
               "expected_behavior": "Finds the book club app and lists who may open it and with which roles, and any invitations not yet accepted. Changes nothing."
             }
           ],
@@ -117,7 +98,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Initial release: build, preview and publish small web apps with Bunbird through one OAuth MCP connector."
+        "release_notes": "The MCP server now marks as open-world the tools that reach people outside the organization (inviting, opening an app, publishing, sharing a draft) and as destructive the tools that replace a draft's files (building, staging). Nothing else changes."
       }
     }
   }

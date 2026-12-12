@@ -24,7 +24,7 @@
       "org": "https://github.com/bunbird"
     }
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "domain": "bunbird.com",
   "registry": {
     "name": "com.bunbird/bunbird",
@@ -39,6 +39,11 @@
       "name": "bunbird",
       "url": "https://mcp.bunbird.com/mcp",
       "auth": "oauth",
+      "oauth": {
+        "authorizationUrl": "https://app.bunbird.com/oauth/authorize",
+        "tokenUrl": "https://app.bunbird.com/oauth/token",
+        "registrationUrl": "https://app.bunbird.com/oauth/register"
+      },
       "summary": "Everything runs through this one connector: read the guide, create and build drafts, preview, publish, change published apps and manage who opens them. Sign-in happens when you connect."
     }
   },
@@ -71,7 +76,7 @@
       "Read",
       "Write"
     ],
-    "releaseNotes": "Initial release: build, preview and publish small web apps with Bunbird through one OAuth MCP connector.",
+    "releaseNotes": "The MCP server now marks as open-world the tools that reach people outside the organization (inviting, opening an app, publishing, sharing a draft) and as destructive the tools that replace a draft's files (building, staging). Nothing else changes.",
     "commerce": false,
     "commerceDescription": "This plugin does not sell products or process payments."
   }

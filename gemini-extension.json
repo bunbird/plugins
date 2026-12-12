@@ -1,6 +1,6 @@
 {
   "name": "bunbird",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bunbird is a platform that publishes the apps and websites you ask your AI assistant for, with sign-in, a database and sharing built in.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
