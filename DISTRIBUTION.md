@@ -36,6 +36,7 @@ What the dashboard asked for at the first upload (December 2026), and the genera
 - `tools_triggered` in each positive test case is one string, the tool names separated by commas. A list is refused. `canonical/openai-review.json` keeps the list and the generator joins it.
 - `mcp.json` spells out `authorizationUrl`, `tokenUrl` and, for `dcr`, `registrationUrl` (in `canonical/facts.json`, `servers.bunbird.oauth`), although the server publishes them. It also carries `resource`, the MCP's URL.
 - The dashboard's "Connect" asks Bunbird's sign-in with no `resource` all the same. The platform takes that to be the deployment's MCP (bunbird/platform#1156).
+- The review reads the tools as the last finished MCP scan saw them, not the server as it is. After a change to the server, press "Rescan" in the MCP tab and wait for "No findings in the latest MCP scan" before "Submit for review": 1.0.1 went to review on a scan from before the annotations changed, and came back asking for them again.
 - The note that explains a tool finding goes in "Additional Submission Context", in the "Submit for review" dialog.
 
 Before submitting: verify the domain by serving the challenge token at `https://mcp.bunbird.com/.well-known/openai-apps-challenge`, register OpenAI's OAuth callback with the platform (DCR is used), and confirm `category` against the dashboard's category list.

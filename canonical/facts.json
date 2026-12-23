@@ -24,7 +24,7 @@
       "org": "https://github.com/bunbird"
     }
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "domain": "bunbird.com",
   "registry": {
     "name": "com.bunbird/bunbird",
@@ -76,7 +76,7 @@
       "Read",
       "Write"
     ],
-    "releaseNotes": "The MCP server now marks as open-world the tools that reach people outside the organization (inviting, opening an app, publishing, sharing a draft) and as destructive the tools that replace a draft's files (building, staging). Nothing else changes.",
+    "releaseNotes": "Resubmission of 1.0.1, whose review read the MCP server's tool annotations from before they changed. The server marks as open-world the tools that reach people outside the organization (inviting, opening an app, publishing, sharing a draft) and as destructive the tools that replace a draft's files (building, staging).",
     "commerce": false,
     "commerceDescription": "This plugin does not sell products or process payments."
   }
