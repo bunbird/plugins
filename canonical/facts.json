@@ -24,7 +24,7 @@
       "org": "https://github.com/bunbird"
     }
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "domain": "bunbird.com",
   "registry": {
     "name": "com.bunbird/bunbird",
@@ -50,7 +50,6 @@
   "urls": {
     "website": "https://bunbird.com",
     "llms": "https://app.bunbird.com/llms.txt",
-    "llmsFull": "https://app.bunbird.com/llms-full.txt",
     "agentSkills": "https://app.bunbird.com/.well-known/agent-skills/index.json",
     "repository": "https://github.com/bunbird/plugins",
     "docs": "https://bunbird.com/guides/build-an-app-with-chatgpt-or-claude/",

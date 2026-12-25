@@ -14,7 +14,7 @@ One source (`canonical/`), several client packages, built by `scripts/build.mjs`
 
 Shipping a change: edit `canonical/`, run `node scripts/build.mjs` and `node scripts/build.mjs --check`, commit. Claude Code installs pick up the commit on refresh. Bump `version` in `canonical/facts.json` for Codex, Gemini and Antigravity.
 
-Agent docs served by the platform: `llms.txt`, `llms-full.txt` and `.well-known/agent-skills/index.json` on `app.bunbird.com`. The guide itself is read through the MCP `read_guide` tool.
+The platform publishes connection instructions at `https://app.bunbird.com/llms.txt` and a skill index at `https://app.bunbird.com/.well-known/agent-skills/index.json`. After sign-in, agents use the MCP tool `read_guide` to read the guide for the active builder.
 
 ## OpenAI directory package
 

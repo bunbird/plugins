@@ -40,4 +40,4 @@ If the connector is not connected, tell the person to connect it and approve the
 
 ## More
 
-Agent docs: {{llms}} and {{llmsFull}}. The skill index is at {{agentSkills}}. A prompt that walks a person through a first app is at https://app.bunbird.com/docs/prompts/build-your-first-app.md.
+For help connecting to the MCP server, see {{llms}}. The skill index is at {{agentSkills}}. A prompt that walks a person through a first app is at https://app.bunbird.com/docs/prompts/build-your-first-app.md.
