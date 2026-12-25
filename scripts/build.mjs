@@ -29,7 +29,6 @@ const vars = {
   name: server.name,
   url: server.url,
   llms: urls.llms,
-  llmsFull: urls.llmsFull,
   agentSkills: urls.agentSkills,
 };
 const fill = (s) =>
