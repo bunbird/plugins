@@ -1,4 +1,6 @@
 # Bunbird plugins
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bunbird-plugins-61fb5990/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bunbird-plugins-61fb5990)
+
 
 Distribution package for [Bunbird](https://bunbird.com): per-client plugins that connect an AI agent to Bunbird's hosted MCP connector, plus one skill that tells the agent how to use it. There is no server code here.
 
